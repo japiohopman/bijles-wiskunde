@@ -66,7 +66,7 @@
       example: "De balk in het boek is 20 cm hoog, 10 cm breed en 5 cm diep.",
       steps: ["Voorkant: 20 × 10 = 200 cm²; achterkant: 200 cm²", "Rechter- en linkerkant: elk 20 × 5 = 100 cm²", "Boven- en onderkant: elk 10 × 5 = 50 cm²; totaal = 700 cm²"],
       tip: "Een balk heeft zes zijvlakken. In dit voorbeeld: 200 + 200 + 100 + 100 + 50 + 50 = 700 cm². Vergeet geen enkel vlak en schrijf cm² achter het antwoord.",
-      check: { question: "Hoeveel vlakken heeft een kubus?", options: ["4", "6", "8"], answer: 1, feedback: "Een kubus heeft 6 gelijke vierkante vlakken. Tel ze op in de uitslag." },
+      check: { question: "Hoeveel zijvlakken moet je bij een balk meetellen?", options: ["4", "6", "8"], answer: 1, feedback: "Je telt alle zes de buitenvlakken mee: voor, achter, links, rechts, boven en onder." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Uitslag van een balk met zes rechthoekige vlakken"><g fill="#d9edb7" stroke="#315b45" stroke-width="1.7"><rect x="51" y="77" width="58" height="70"/><rect x="109" y="77" width="91" height="70" fill="#c4e49a"/><rect x="200" y="77" width="58" height="70"/><rect x="258" y="77" width="91" height="70" fill="#c4e49a"/><rect x="109" y="7" width="91" height="70" fill="#ffe1d8" stroke="#c56b56"/><rect x="109" y="147" width="91" height="55" fill="#ffe1d8" stroke="#c56b56"/></g><g fill="#315b45" font-size="10" font-weight="800" text-anchor="middle"><text x="80" y="115">zij</text><text x="154" y="115">voor</text><text x="229" y="115">zij</text><text x="303" y="115">achter</text><text x="154" y="45">boven</text><text x="154" y="179">onder</text></g></svg>`
     }
   ];
@@ -90,7 +90,10 @@
     { topic: "3.4 VIERHOEKEN", question: "Je splitst een samengestelde vierhoek in twee bekende vormen. Wat doe je daarna?", answers: ["De oppervlaktes optellen", "Alle zijden optellen", "De oppervlaktes delen", "Alle lengtes vermenigvuldigen"], correct: 0, explanation: "Bereken de losse oppervlaktes en tel ze bij elkaar op. Bij inlijsten kun je ontbrekende stukken juist aftrekken." },
     { topic: "3.5 CIRKELOMTREK", question: "Een cirkel heeft een diameter van 10 cm. Welke berekening geeft de omtrek?", answers: ["π × 10²", "2 × π × 10", "π × 10", "10 ÷ π"], correct: 2, explanation: "O = π × diameter = π × 10 ≈ 31,4 cm. De uitkomst is een lengte." },
     { topic: "3.5 CIRKELOPPERVLAKTE", question: "Een cirkel heeft een straal van 3 cm. Wat is de oppervlakteformule?", answers: ["π × 3", "2 × π × 3", "π × 3²", "3 × 3 ÷ 2"], correct: 2, explanation: "A = π × r² = π × 3 × 3 = 9π ≈ 28,3 cm²." },
-    { topic: "3.6 BALK", question: "De balk uit het boek heeft zes zijvlakken. Wat is de totale oppervlakte?", answers: ["600 cm²", "650 cm²", "700 cm²", "750 cm²"], correct: 2, explanation: "200 + 200 + 100 + 100 + 50 + 50 = 700 cm². Je telt alle zes zijvlakken bij elkaar op." }
+    { topic: "3.6 BALK", question: "De balk uit het boek heeft zes zijvlakken. Wat is de totale oppervlakte?", answers: ["600 cm²", "650 cm²", "700 cm²", "750 cm²"], correct: 2, explanation: "200 + 200 + 100 + 100 + 50 + 50 = 700 cm². Je telt alle zes zijvlakken bij elkaar op." },
+    { topic: "PRAKTIJK · CILINDER", question: "Een blikje heeft diameter 6 cm en hoogte 12 cm. Hoeveel cm² papier is nodig voor alleen het etiket? Gebruik π = 3,14.", answers: ["56,52 cm²", "18,84 cm²", "226,08 cm²", "282,60 cm²"], correct: 2, explanation: "De mantel wordt een rechthoek. De breedte is de omtrek: 3,14 × 6 = 18,84 cm. Dan 18,84 × 12 = 226,08 cm²." },
+    { topic: "PRAKTIJK · CILINDER", question: "Hoeveel materiaal is nodig voor het hele gesloten blikje uit de vorige vraag?", answers: ["226,08 cm²", "282,60 cm²", "56,52 cm²", "18,84 cm²"], correct: 1, explanation: "Etiket/mantel 226,08 cm² plus twee cirkels: 2 × 3,14 × 3 × 3 = 56,52 cm². Samen 282,60 cm²." },
+    { topic: "PRAKTIJK · RUIMTESONDE", question: "Een ruimtesonde is 2 m lang, 1,5 m breed en 1 m hoog. Hoeveel m² folie bedekt alle zes vlakken?", answers: ["6,5 m²", "10 m²", "13 m²", "15 m²"], correct: 2, explanation: "Voor/achter: 2 × 3 = 6 m². Links/rechts: 2 × 2 = 4 m². Boven/onder: 2 × 1,5 = 3 m². Totaal 13 m²." }
   ];
 
   const defaultState = { completed: [], knownCards: [], bestScore: 0 };
@@ -285,6 +288,135 @@
     quizQuestions = shuffleQuestions(); quizIndex = 0; quizScore = 0; renderQuestion();
   });
 
+  const masteryQuestions = [{"topic":"3.1 · RECHTHOEK","question":"Een rechthoek is 2 dm lang en 15 cm breed. Bereken de oppervlakte.","context":"Zet eerst beide lengtes om naar centimeters.","unit":"cm²","answer":300,"tolerance":0.01,"solution":"2 dm = 20 cm. Oppervlakte = 20 × 15 = 300 cm²."},{"topic":"3.2 · DRIEHOEK","question":"Bij driehoek ABC is BC = 5,3 + 10,7 cm. De bijbehorende hoogte AD is 8,5 cm. Bereken de oppervlakte.","context":"Bereken eerst de hele zijde BC. Gebruik daarna 0,5 × zijde × bijbehorende hoogte.","unit":"cm²","answer":68,"tolerance":0.01,"solution":"BC = 5,3 + 10,7 = 16 cm. Oppervlakte = 0,5 × 16 × 8,5 = 68 cm²."},{"topic":"3.3 · PARALLELLOGRAM","question":"Zijde AB van een parallellogram bestaat uit 14 mm en 18 mm. De bijbehorende hoogte is 26 mm. Bereken de oppervlakte.","context":"Tel de twee stukken van zijde AB eerst bij elkaar op.","unit":"mm²","answer":832,"tolerance":0.01,"solution":"AB = 14 + 18 = 32 mm. Oppervlakte = 32 × 26 = 832 mm²."},{"topic":"3.4 · VIERHOEKEN","question":"Een trapezium is verdeeld in twee driehoeken en een rechthoek. De oppervlaktes zijn 1,5 cm², 6 cm² en 3 cm². Wat is de totale oppervlakte?","context":"Tel de drie deeloppervlaktes op.","unit":"cm²","answer":10.5,"tolerance":0.01,"solution":"1,5 + 6 + 3 = 10,5 cm²."},{"topic":"3.4 · INLIJSTEN","question":"Een rechthoek van 4 bij 3 cm wordt gebruikt om een vierhoek in te lijsten. De vier hoekdriehoeken hebben samen 5,5 cm². Wat is de oppervlakte van de vierhoek?","context":"Bereken de rechthoek en trek daarna de ontbrekende hoekstukken af.","unit":"cm²","answer":6.5,"tolerance":0.01,"solution":"Buitenste rechthoek = 4 × 3 = 12 cm². Vierhoek = 12 − 5,5 = 6,5 cm²."},{"topic":"3.5 · CIRKELOMTREK","question":"Een cirkel heeft een diameter van 3 cm. Bereken de omtrek met π = 3,14.","context":"Omtrek = π × diameter. Dit antwoord is een lengte.","unit":"cm","answer":9.42,"tolerance":0.02,"solution":"Omtrek = 3,14 × 3 = 9,42 cm. In het boek staat dit als 9,424… cm."},{"topic":"3.5 · CIRKELOPPERVLAKTE","question":"Een cirkel heeft een straal van 1,5 cm. Bereken de oppervlakte met π = 3,14 en rond af op twee decimalen.","context":"Oppervlakte = π × straal × straal. Gebruik de straal, niet de diameter.","unit":"cm²","answer":7.07,"tolerance":0.01,"solution":"3,14 × 1,5 × 1,5 = 7,065 cm². Afgerond op twee decimalen is dat 7,07 cm². Het boek toont 7,068… cm² met meer decimalen voor π."},{"topic":"3.6 · RUIMTEFIGUUR","question":"Een balk heeft afmetingen 20 cm, 10 cm en 5 cm. Bereken de totale oppervlakte van alle zes zijvlakken.","context":"Bereken de drie verschillende rechthoeken. Elk komt twee keer voor.","unit":"cm²","answer":700,"tolerance":0.01,"solution":"2 × (20 × 10) + 2 × (20 × 5) + 2 × (10 × 5) = 400 + 200 + 100 = 700 cm²."},{"topic":"PRAKTIJK · BLIKJE","question":"Een gesloten blikje heeft diameter 6 cm en hoogte 12 cm. Hoeveel cm² buitenmateriaal is nodig? Gebruik π = 3,14.","context":"Bereken de mantel als rechthoek en tel de twee cirkelvlakken erbij op.","unit":"cm²","answer":282.6,"tolerance":0.02,"solution":"Straal = 3 cm. Mantel = (3,14 × 6) × 12 = 226,08 cm². Deksel + bodem = 2 × 3,14 × 3 × 3 = 56,52 cm². Totaal = 282,60 cm²."},{"topic":"PRAKTIJK · RUIMTESONDE","question":"Een ruimtesonde is 2 m lang, 1,5 m breed en 1 m hoog. Hoeveel m² folie is nodig om alle zes vlakken te bedekken?","context":"Vergeet niet dat elk van de drie verschillende rechthoeken twee keer voorkomt.","unit":"m²","answer":13,"tolerance":0.01,"solution":"Voor/achter: 2 × 2 × 1,5 = 6 m². Links/rechts: 2 × 2 × 1 = 4 m². Boven/onder: 2 × 1,5 × 1 = 3 m². Samen 13 m²."}];
+  let masteryIndex = 0;
+  let masteryScore = 0;
+  let masteryAnswered = false;
+
+  function renderMasteryQuestion() {
+    const question = masteryQuestions[masteryIndex];
+    masteryAnswered = false;
+    document.getElementById("mastery-card").hidden = false;
+    document.getElementById("mastery-finish").hidden = true;
+    document.getElementById("mastery-counter").textContent = "SOM " + (masteryIndex + 1) + " VAN " + masteryQuestions.length;
+    document.getElementById("mastery-score").textContent = masteryScore;
+    document.getElementById("mastery-progress-fill").style.width = (masteryIndex / masteryQuestions.length * 100) + "%";
+    document.getElementById("mastery-topic").textContent = question.topic;
+    document.getElementById("mastery-question").textContent = question.question;
+    document.getElementById("mastery-context").textContent = question.context;
+    document.getElementById("mastery-unit").textContent = question.unit;
+    document.getElementById("mastery-answer").value = "";
+    document.getElementById("mastery-answer").disabled = false;
+    document.getElementById("mastery-feedback").hidden = true;
+    document.getElementById("mastery-feedback").classList.remove("is-wrong");
+    document.getElementById("mastery-submit").disabled = false;
+    document.getElementById("mastery-next").disabled = true;
+    document.getElementById("mastery-next").textContent = masteryIndex === masteryQuestions.length - 1 ? "Bekijk mijn resultaat →" : "Volgende som →";
+  }
+
+  function submitMasteryAnswer() {
+    if (masteryAnswered) return;
+    const field = document.getElementById("mastery-answer");
+    const raw = field.value.trim().replace(",", ".");
+    const value = Number(raw);
+    const feedback = document.getElementById("mastery-feedback");
+    if (raw === "" || !Number.isFinite(value)) {
+      feedback.hidden = false;
+      feedback.classList.add("is-wrong");
+      feedback.innerHTML = "<strong>Vul een geldig getal in.</strong> Gebruik bijvoorbeeld 6,5 of 7,07.";
+      return;
+    }
+    masteryAnswered = true;
+    const q = masteryQuestions[masteryIndex];
+    const correct = Math.abs(value - q.answer) <= q.tolerance;
+    if (correct) masteryScore += 1;
+    document.getElementById("mastery-score").textContent = masteryScore;
+    field.disabled = true;
+    document.getElementById("mastery-submit").disabled = true;
+    feedback.hidden = false;
+    feedback.classList.toggle("is-wrong", !correct);
+    feedback.innerHTML = (correct ? "<strong>Helemaal goed!</strong> " : "<strong>Nog niet goed. Bekijk de aanpak:</strong> ") + q.solution;
+    document.getElementById("mastery-next").disabled = false;
+  }
+
+  function finishMastery() {
+    document.getElementById("mastery-card").hidden = true;
+    document.getElementById("mastery-finish").hidden = false;
+    document.getElementById("mastery-progress-fill").style.width = "100%";
+    document.getElementById("mastery-finish-score").textContent = masteryScore + "/" + masteryQuestions.length;
+    const ratio = masteryScore / masteryQuestions.length;
+    document.getElementById("mastery-finish-title").textContent =
+      ratio === 1 ? "Alles raak. Knap gedaan!" : ratio >= .9 ? "Bijna helemaal toetsklaar!" : ratio >= .7 ? "Een stevige basis!" : "We weten wat we moeten oefenen.";
+    document.getElementById("mastery-finish-copy").textContent =
+      ratio === 1 ? "Je hebt alle tien sommen zelfstandig goed uitgerekend." :
+      "Bekijk vooral de uitwerkingen van de fouten en maak daarna de meesterproef opnieuw. Een hoog cijfer vraagt om zelfstandig kunnen rekenen, niet alleen herkennen.";
+  }
+
+  document.getElementById("mastery-submit").addEventListener("click", submitMasteryAnswer);
+  document.getElementById("mastery-answer").addEventListener("keydown", event => {
+    if (event.key === "Enter") submitMasteryAnswer();
+  });
+  document.getElementById("mastery-next").addEventListener("click", () => {
+    if (masteryIndex < masteryQuestions.length - 1) {
+      masteryIndex += 1;
+      renderMasteryQuestion();
+    } else finishMastery();
+  });
+  document.getElementById("mastery-restart").addEventListener("click", () => {
+    masteryIndex = 0;
+    masteryScore = 0;
+    renderMasteryQuestion();
+  });
+
+  // Applications use pi = 3.14, matching the textbook approximation.
+  const BOOK_PI = 3.14;
+  const formatNumber = value => value.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function readPositive(id) {
+    const field = document.getElementById(id);
+    const value = Number(field.value);
+    const valid = Number.isFinite(value) && value > 0;
+    field.setAttribute("aria-invalid", valid ? "false" : "true");
+    return valid ? value : null;
+  }
+  function updateCanCalculator() {
+    const diameter = readPositive("can-diameter");
+    const height = readPositive("can-height");
+    if (diameter === null || height === null) return;
+    const radius = diameter / 2;
+    const circumference = BOOK_PI * diameter;
+    const labelArea = circumference * height;
+    const endsArea = 2 * BOOK_PI * radius * radius;
+    const totalArea = labelArea + endsArea;
+    document.getElementById("can-radius-result").textContent = formatNumber(radius) + " cm";
+    document.getElementById("can-circumference-result").textContent = formatNumber(circumference) + " cm";
+    document.getElementById("can-label-result").textContent = formatNumber(labelArea) + " cm²";
+    document.getElementById("can-ends-result").textContent = formatNumber(endsArea) + " cm²";
+    document.getElementById("can-total-result").textContent = formatNumber(totalArea) + " cm²";
+  }
+  function updateProbeCalculator() {
+    const length = readPositive("probe-length");
+    const width = readPositive("probe-width");
+    const height = readPositive("probe-height");
+    if (length === null || width === null || height === null) return;
+    const frontBack = 2 * length * width;
+    const leftRight = 2 * length * height;
+    const topBottom = 2 * width * height;
+    const total = frontBack + leftRight + topBottom;
+    document.getElementById("probe-front-result").textContent = formatNumber(frontBack) + " m²";
+    document.getElementById("probe-side-result").textContent = formatNumber(leftRight) + " m²";
+    document.getElementById("probe-top-result").textContent = formatNumber(topBottom) + " m²";
+    document.getElementById("probe-total-result").textContent = formatNumber(total) + " m²";
+    document.getElementById("probe-equation").textContent =
+      "2 × (" + formatNumber(length) + " × " + formatNumber(width) + ") + 2 × (" +
+      formatNumber(length) + " × " + formatNumber(height) + ") + 2 × (" +
+      formatNumber(width) + " × " + formatNumber(height) + ") = " + formatNumber(total) + " m²";
+  }
+  ["can-diameter", "can-height"].forEach(id => document.getElementById(id).addEventListener("input", updateCanCalculator));
+  ["probe-length", "probe-width", "probe-height"].forEach(id => document.getElementById(id).addEventListener("input", updateProbeCalculator));
+  updateCanCalculator();
+  updateProbeCalculator();
+
+  renderMasteryQuestion();
   renderLessonNav();
   renderLesson();
   showCard();

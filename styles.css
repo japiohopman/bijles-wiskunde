@@ -209,6 +209,96 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e6a23e; outline-offs
 .footer-sources a { color: #536d5b; }
 .loading-note { color: #7b8b82; font-size: 13px; }
 [hidden] { display: none !important; }
+
+/* Practical application lab */
+.practical-section { padding: 72px 0 78px; background: #e9eee5; border-block: 1px solid #dfe7dc; }
+.practical-heading { align-items: end; }
+.practical-heading h2 { color: var(--green); }
+.practical-tag { padding: 10px 14px; border: 1px solid #d2dfc9; border-radius: 99px; background: rgba(255,255,255,.6); color: var(--green); font-size: 10px; font-weight: 900; letter-spacing: .12em; white-space: nowrap; }
+.application-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: stretch; }
+.application-card { min-width: 0; padding: 23px; border: 1px solid #dce5d8; border-radius: 18px; background: white; box-shadow: 0 12px 30px rgba(19,51,43,.055); }
+.application-kicker { color: #8d9a90; font-size: 9px; font-weight: 900; letter-spacing: .15em; }
+.application-card h3 { margin: 5px 0 0; color: var(--green); font-size: 23px; line-height: 1.15; letter-spacing: -.04em; }
+.application-intro { min-height: 62px; margin: 12px 0 15px; color: #66766d; font-size: 12px; line-height: 1.65; }
+.application-intro strong { color: var(--green); }
+.application-diagram { overflow: hidden; border-radius: 13px; background: #f3f6ef; }
+.application-diagram svg { display: block; width: 100%; max-height: 150px; }
+.application-diagram p { margin: 0; padding: 0 12px 12px; color: #7a897f; text-align: center; font-size: 10px; line-height: 1.5; }
+.probe-diagram { background: #f1f4f8; }
+.input-pair,.input-triple { display: grid; gap: 10px; margin-top: 17px; }
+.input-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.input-triple { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.input-pair label,.input-triple label { display: grid; gap: 5px; color: #41574a; font-size: 11px; font-weight: 850; }
+.input-pair label span,.input-triple label span { color: #88958d; font-weight: 600; }
+.input-pair input,.input-triple input { width: 100%; min-width: 0; height: 42px; padding: 0 10px; border: 1px solid #dce5da; border-radius: 9px; outline: none; background: #fbfcf9; color: var(--green); font: inherit; font-size: 14px; font-weight: 800; }
+.input-pair input:focus,.input-triple input:focus { border-color: #9ebd72; box-shadow: 0 0 0 3px rgba(158,189,114,.18); }
+.input-pair input[aria-invalid="true"],.input-triple input[aria-invalid="true"] { border-color: #d66b5a; background: #fff3f0; }
+.result-stack { display: grid; margin-top: 14px; padding: 5px 13px; border: 1px solid #e6ece2; border-radius: 11px; background: #fbfcf9; }
+.result-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #edf1ea; color: #65756a; font-size: 11px; }
+.result-row:last-child { border-bottom: 0; }
+.result-row strong { color: #334e3c; text-align: right; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result-total { color: var(--green); font-weight: 900; }
+.result-total strong { color: #315d3b; font-size: 16px; }
+.worked-reasoning { margin-top: 14px; padding: 13px 14px; border-radius: 11px; background: #edf4df; color: #5e705b; }
+.worked-reasoning > strong { display: block; margin-bottom: 5px; color: var(--green); font-size: 11px; }
+.worked-reasoning p { margin: 0; font-size: 11px; line-height: 1.65; }
+.space-equation { margin-top: 9px; padding: 9px; border-radius: 8px; background: rgba(255,255,255,.7); color: #355a3b; font-size: 11px; font-weight: 850; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.application-note { margin-top: 11px; color: #879188; font-size: 10px; line-height: 1.6; }
+.application-note strong { color: #5b7154; }
+.distance-note { max-width: 850px; margin: 20px auto 0; padding: 15px 18px; border: 1px dashed #cbd9c7; border-radius: 13px; background: rgba(255,255,255,.55); color: #748278; font-size: 11px; line-height: 1.65; }
+.distance-note strong { color: var(--green); }
+
+/* Open-answer mastery test */
+.mastery-section { padding-top: 70px; padding-bottom: 65px; }
+.mastery-stamp { display: grid; place-items: center; flex: 0 0 75px; width: 75px; height: 75px; border: 2px solid #e8c964; border-radius: 50%; background: #fff4d8; color: #82611b; transform: rotate(7deg); }
+.mastery-stamp strong { font-size: 30px; line-height: .9; letter-spacing: -.06em; }
+.mastery-stamp small { font-size: 7px; font-weight: 900; letter-spacing: .12em; }
+.mastery-card { max-width: 800px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); }
+.mastery-topline { display: flex; justify-content: space-between; padding: 17px 23px 13px; color: #87938c; font-size: 9px; font-weight: 900; letter-spacing: .13em; }
+.mastery-topline strong { margin-left: 6px; color: var(--green); font-size: 15px; }
+.mastery-progress { height: 5px; background: #eef1e8; }
+.mastery-progress span { display: block; width: 0; height: 100%; background: var(--lime-dark); transition: width .25s ease; }
+.mastery-body { padding: 29px 34px 32px; }
+.mastery-topic { display: inline-block; padding: 6px 9px; border-radius: 6px; background: #f1f6e1; color: #637a3f; font-size: 9px; font-weight: 900; letter-spacing: .1em; }
+.mastery-body h3 { max-width: 650px; margin: 15px 0 8px; color: var(--green); font-size: clamp(20px,3vw,27px); line-height: 1.25; letter-spacing: -.04em; }
+.mastery-body > p { max-width: 650px; color: #718077; font-size: 12px; line-height: 1.65; }
+.mastery-input-line { display: grid; gap: 7px; max-width: 370px; margin: 20px 0 7px; }
+.mastery-input-line label { color: #45594d; font-size: 11px; font-weight: 900; }
+.mastery-answer-wrap { display: flex; overflow: hidden; border: 1px solid #dce5da; border-radius: 10px; background: #fbfcf9; }
+.mastery-answer-wrap:focus-within { border-color: #9ebd72; box-shadow: 0 0 0 3px rgba(158,189,114,.18); }
+.mastery-answer-wrap input { width: 100%; min-width: 0; height: 48px; padding: 0 13px; border: 0; outline: 0; background: transparent; color: var(--green); font: inherit; font-size: 17px; font-weight: 850; }
+.mastery-answer-wrap span { display: grid; place-items: center; min-width: 62px; padding: 0 12px; border-left: 1px solid #e1e9dd; background: #f0f5e9; color: #526a4c; font-size: 12px; font-weight: 900; }
+.mastery-hint { margin: 0 0 15px !important; color: #98a198 !important; font-size: 10px !important; }
+.mastery-feedback { max-width: 680px; margin-top: 17px; padding: 14px 16px; border-radius: 11px; background: #f1f6e9; color: #52664e; font-size: 12px; line-height: 1.7; }
+.mastery-feedback strong { color: var(--green); }
+.mastery-feedback.is-wrong { background: #fff2ec; color: #855547; }
+.mastery-feedback.is-wrong strong { color: #974d3e; }
+.mastery-next { display: block; margin-top: 16px; }
+.mastery-next:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.mastery-finish { max-width: 800px; margin: 0 auto; padding: 35px; border: 1px solid var(--line); border-radius: 18px; background: white; text-align: center; box-shadow: var(--shadow); }
+.mastery-finish h3 { margin: 0; color: var(--green); font-size: 30px; letter-spacing: -.04em; }
+.mastery-finish > p:not(.eyebrow) { color: #728078; font-size: 13px; }
+@media (max-width: 760px) {
+  .mastery-section { padding-top: 55px; padding-bottom: 48px; }
+  .mastery-stamp { flex-basis: 60px; width: 60px; height: 60px; }
+  .mastery-stamp strong { font-size: 25px; }
+  .mastery-body { padding: 23px 18px 25px; }
+  .mastery-topline { padding-inline: 17px; }
+}
+@media print { .mastery-section { display: none !important; } }
+
+@media (max-width: 760px) {
+  .practical-section { padding: 55px 0 58px; }
+  .practical-tag { display: none; }
+  .application-grid { grid-template-columns: 1fr; gap: 14px; }
+  .application-card { padding: 18px; }
+  .application-intro { min-height: 0; }
+  .input-triple { gap: 7px; }
+  .input-triple label { font-size: 10px; }
+  .input-triple input { padding: 0 6px; }
+}
+@media print { .practical-section { display: none !important; } }
+
 @media (max-width: 760px) {
   .site-header { height: 67px; padding-inline: 18px; gap: 12px; }
   .main-nav { gap: 13px; margin: 0 0 0 auto; }
@@ -278,5 +368,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e6a23e; outline-offs
   body { background: white; color: black; }
   .site-header, .hero, .progress-strip, .lesson-layout, .formula-section, .quiz-section, .reminder-band, .site-footer { display: none !important; }
   body::before { content: "FORMULEOVERZICHT — HOOFDSTUK 3 OPPERVLAKTE"; display: block; margin: 20px 0; font-size: 20px; font-weight: 900; }
-  body::after { content: "Rechthoek: A = lengte × breedte · Driehoek: A = (basis × hoogte) ÷ 2 · Parallellogram: A = basis × loodrechte hoogte · Cirkelomtrek: O = π × diameter = 2 × π × straal · Cirkeloppervlakte: A = π × straal² · Balk: A = 2(lb + lh + bh) · Kubus: A = 6 × rib² · Cilinder: A = 2πr² + 2πrh. Vierhoeken: verdeel in bekende vormen of lijst in en trek de ontbrekende delen af. Vergeet de eenheid niet: oppervlakte schrijf je in cm², m², enzovoort."; display: block; max-width: 750px; font-size: 16px; line-height: 2; }
+  body::after { content: "Rechthoek: A = lengte × breedte · Driehoek: A = 0,5 × zijde × bijbehorende hoogte · Parallellogram: A = zijde × bijbehorende hoogte · Cirkelomtrek: O = π × diameter · Cirkeloppervlakte: A = π × straal × straal · Vierhoeken: verdeel in bekende vormen of lijst in en trek ontbrekende delen af · Ruimtefiguren: bereken de oppervlaktes van alle zijvlakken en tel ze op. Gebruik de juiste oppervlakte-eenheid, zoals cm² of m²."; display: block; max-width: 750px; font-size: 16px; line-height: 2; }
 }

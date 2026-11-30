@@ -18,6 +18,7 @@
     <nav class="main-nav" aria-label="Hoofdnavigatie">
       <a href="#leren">Leren</a>
       <a href="#formules">Formules</a>
+      <a href="#praktijklab">Praktijk</a>
       <a href="#quiz">Challenge</a>
     </nav>
     <a class="header-cta" href="#leren">Start leren <span aria-hidden="true">↗</span></a>
@@ -91,7 +92,7 @@
           <div class="flashcard" id="flashcard">
             <div class="flashcard-top"><span id="flashcard-category">FORMULEKAART 01</span><span class="card-flip-hint">DRAAI MIJ OM ↻</span></div>
             <div class="flashcard-content">
-              <div class="flashcard-symbol" aria-hidden="true">?</div>
+              <div class="flashcard-symbol" id="flashcard-symbol" aria-hidden="true">?</div>
               <p class="flashcard-question" id="flashcard-question">Hoe bereken je de oppervlakte van een rechthoek?</p>
               <div class="flashcard-answer" id="flashcard-answer" hidden>
                 <span>DE FORMULE</span>
@@ -99,7 +100,7 @@
                 <small id="flashcard-tip">Lang × breed = oppervlakte.</small>
               </div>
             </div>
-            <div class="flashcard-bottom"><span id="flashcard-index">01 / 09</span><span>HOOFDSTUK 3 · OPPERVLAKTE</span></div>
+            <div class="flashcard-bottom"><span id="flashcard-index">01 / 07</span><span>HOOFDSTUK 3 · OPPERVLAKTE</span></div>
           </div>
           <div class="flashcard-controls">
             <button class="button button-outline" id="reveal-card" type="button">Toon formule <span aria-hidden="true">↗</span></button>
@@ -114,17 +115,92 @@
       </div>
     </section>
 
+    <!-- Praktijklab: cilinder en balk toepassen -->
+    <section class="practical-section" id="praktijklab">
+      <div class="wrap">
+        <div class="section-heading practical-heading">
+          <div>
+            <p class="eyebrow eyebrow-lime">03 / IN HET ECHT</p>
+            <h2>Wiskunde buiten je boek</h2>
+            <p>Gebruik de formules als een echte ontwerper. Verander de maten en ontdek wat er gebeurt.</p>
+          </div>
+          <div class="practical-tag">✦ PRAKTIJKLAB</div>
+        </div>
+        <div class="application-grid">
+          <article class="application-card">
+            <div class="application-kicker">MISSIE 01 · CILINDER</div>
+            <h3>De blikjesfabriek</h3>
+            <p class="application-intro">Een blikje is een cilinder. Hoeveel papier is nodig voor het etiket? En hoeveel materiaal voor het hele gesloten blikje?</p>
+            <div class="application-diagram">
+              <svg viewBox="0 0 360 150" role="img" aria-label="Uitslag van een cilinder met rechthoekige mantel en twee ronde uiteinden">
+                <rect x="35" y="34" width="205" height="82" rx="3" fill="#d8e9b9" stroke="#315b45" stroke-width="2"/>
+                <text x="137" y="79" text-anchor="middle" fill="#315b45" font-size="14" font-weight="900">MANTEL = RECHTHOEK</text>
+                <circle cx="286" cy="54" r="20" fill="#ffe5b6" stroke="#a97728" stroke-width="2"/>
+                <circle cx="286" cy="105" r="20" fill="#ffe5b6" stroke="#a97728" stroke-width="2"/>
+                <text x="286" y="57" text-anchor="middle" fill="#805d21" font-size="8" font-weight="800">DEKSEL</text>
+                <text x="286" y="108" text-anchor="middle" fill="#805d21" font-size="8" font-weight="800">BODEM</text>
+                <text x="137" y="137" text-anchor="middle" fill="#66776b" font-size="10">breedte van rechthoek = omtrek cirkel</text>
+              </svg>
+              <p>Knip de zijkant open en rol hem plat: je krijgt een rechthoek. De breedte daarvan is de omtrek van het blikje.</p>
+            </div>
+            <div class="input-pair">
+              <label>Diameter <span>(cm)</span><input id="can-diameter" type="number" min="0.1" max="100" step="0.1" value="6"></label>
+              <label>Hoogte <span>(cm)</span><input id="can-height" type="number" min="0.1" max="100" step="0.1" value="12"></label>
+            </div>
+            <div class="result-stack" aria-live="polite">
+              <div class="result-row"><span>Straal (halve diameter)</span><strong id="can-radius-result">3 cm</strong></div>
+              <div class="result-row"><span>Omtrek (π × diameter)</span><strong id="can-circumference-result">18,84 cm</strong></div>
+              <div class="result-row"><span>Etiket / mantel (omtrek × hoogte)</span><strong id="can-label-result">226,08 cm²</strong></div>
+              <div class="result-row"><span>Deksel + bodem (2 cirkels)</span><strong id="can-ends-result">56,52 cm²</strong></div>
+              <div class="result-row result-total"><span>Hele gesloten blikje</span><strong id="can-total-result">282,60 cm²</strong></div>
+            </div>
+            <div class="worked-reasoning"><strong>Zo redeneer je</strong><p>Etiket: eerst de omtrek berekenen, daarna vermenigvuldigen met de hoogte. Hele blikje: tel de oppervlakte van het deksel en de bodem erbij op. We gebruiken π ≈ 3,14, net als het boek.</p></div>
+            <p class="application-note"><strong>Let op:</strong> een echte fabriek telt ook materiaal voor naden en randjes mee. Dat laten we hier weg.</p>
+          </article>
+
+          <article class="application-card">
+            <div class="application-kicker">MISSIE 02 · RUIMTEFIGUUR</div>
+            <h3>Ruimtesonde isoleren</h3>
+            <p class="application-intro">Een ruimtesonde heeft de vorm van een balk. We willen alle zes buitenvlakken met beschermfolie bedekken. Hoeveel m² is nodig?</p>
+            <div class="application-diagram probe-diagram">
+              <svg viewBox="0 0 360 150" role="img" aria-label="Ruimtesonde als balk met zichtbare vlakken">
+                <path d="M75 48L222 48L285 18L138 18Z" fill="#f3d9a5" stroke="#315b45" stroke-width="2"/>
+                <path d="M75 48L138 18V116L75 142Z" fill="#c8dca8" stroke="#315b45" stroke-width="2"/>
+                <path d="M75 48H222V142H75Z" fill="#dce8f1" stroke="#315b45" stroke-width="2"/>
+                <path d="M222 48L285 18V116L222 142Z" fill="#b5c9db" stroke="#315b45" stroke-width="2"/>
+                <text x="147" y="101" text-anchor="middle" fill="#315b45" font-size="13" font-weight="900">SONDE</text>
+              </svg>
+              <p>Een balk heeft drie paren even grote rechthoeken: voor/achter, links/rechts en boven/onder.</p>
+            </div>
+            <div class="input-triple">
+              <label>Lengte <span>(m)</span><input id="probe-length" type="number" min="0.1" max="100" step="0.1" value="2"></label>
+              <label>Breedte <span>(m)</span><input id="probe-width" type="number" min="0.1" max="100" step="0.1" value="1.5"></label>
+              <label>Hoogte <span>(m)</span><input id="probe-height" type="number" min="0.1" max="100" step="0.1" value="1"></label>
+            </div>
+            <div class="result-stack" aria-live="polite">
+              <div class="result-row"><span>Voor + achter (2 × l × b)</span><strong id="probe-front-result">6,00 m²</strong></div>
+              <div class="result-row"><span>Links + rechts (2 × l × h)</span><strong id="probe-side-result">4,00 m²</strong></div>
+              <div class="result-row"><span>Boven + onder (2 × b × h)</span><strong id="probe-top-result">3,00 m²</strong></div>
+              <div class="result-row result-total"><span>Alle zes vlakken samen</span><strong id="probe-total-result">13,00 m²</strong></div>
+            </div>
+            <div class="worked-reasoning"><strong>Zo redeneer je</strong><p>Bereken de drie verschillende rechthoeken. Elk vlak komt twee keer voor. Tel daarna de drie paren bij elkaar op. Dit is de aanpak uit paragraaf 3.6.</p><div class="space-equation" id="probe-equation">2 × (2 × 1,5) + 2 × (2 × 1) + 2 × (1,5 × 1) = 13 m²</div></div>
+          </article>
+        </div>
+        <div class="distance-note"><strong>Ruimtebonus:</strong> de afstand tot verre sterren meten is een ander onderwerp dan oppervlakte. Astronomen gebruiken daarvoor onder meer parallax; <a href="https://starchild.gsfc.nasa.gov/docs/StarChild/questions/parallax.html" target="_blank" rel="noopener noreferrer">NASA legt dat hier uit</a>. In deze missie onderzoeken we juist de buitenkant van een ruimtevaartuig: precies de kennis uit 3.6.</div>
+      </div>
+    </section>
+
     <section class="wrap section-block quiz-section" id="quiz">
       <div class="section-heading">
         <div>
-          <p class="eyebrow eyebrow-dark">03 / TEST JEZELF</p>
+          <p class="eyebrow eyebrow-dark">04 / TEST JEZELF</p>
           <h2>De oppervlakte challenge</h2>
           <p>Mix de onderwerpen door elkaar. Kies het beste antwoord en verdien punten.</p>
         </div>
         <div class="quiz-sticker"><span>★</span><strong>READY?</strong><small>LET'S PLAY</small></div>
       </div>
       <div class="quiz-card" id="quiz-card">
-        <div class="quiz-topline"><span id="quiz-round-label">VRAAG 1 VAN 10</span><span class="quiz-score">SCORE <strong id="quiz-score">0</strong></span></div>
+        <div class="quiz-topline"><span id="quiz-round-label">VRAAG 1 VAN 12</span><span class="quiz-score">SCORE <strong id="quiz-score">0</strong></span></div>
         <div class="quiz-progress"><span id="quiz-progress-fill"></span></div>
         <div class="quiz-body">
           <div class="quiz-tag" id="quiz-topic">3.1 RECHTHOEK</div>
@@ -139,8 +215,44 @@
         <p class="eyebrow eyebrow-dark">CHALLENGE VOLTOOID</p>
         <h3 id="finish-title">Lekker bezig!</h3>
         <p id="finish-copy">Je hebt de challenge afgerond.</p>
-        <div class="finish-score"><strong id="finish-score">0/10</strong><span>juiste antwoorden</span></div>
+        <div class="finish-score"><strong id="finish-score">0/12</strong><span>juiste antwoorden</span></div>
         <button class="button button-dark" id="restart-quiz" type="button">Nog een rondje ↻</button>
+      </div>
+    </section>
+
+    <section class="wrap mastery-section" id="meesterproef">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">05 / ZONDER MEERKEUZE</p>
+          <h2>De meesterproef</h2>
+          <p>Tien open vragen. Jij bedenkt zelf de berekening en typt alleen het getal als antwoord.</p>
+        </div>
+        <div class="mastery-stamp"><strong>10</strong><small>OPEN VRAGEN</small></div>
+      </div>
+      <div class="mastery-card" id="mastery-card">
+        <div class="mastery-topline"><span id="mastery-counter">SOM 1 VAN 10</span><span>GOED <strong id="mastery-score">0</strong></span></div>
+        <div class="mastery-progress"><span id="mastery-progress-fill"></span></div>
+        <div class="mastery-body">
+          <div class="mastery-topic" id="mastery-topic">3.1 · RECHTHOEK</div>
+          <h3 id="mastery-question">Een rechthoek is 2 dm lang en 15 cm breed. Bereken de oppervlakte.</h3>
+          <p id="mastery-context">Schrijf eerst beide maten in dezelfde eenheid.</p>
+          <div class="mastery-input-line">
+            <label for="mastery-answer">Jouw antwoord</label>
+            <div class="mastery-answer-wrap"><input id="mastery-answer" type="text" inputmode="decimal" autocomplete="off" placeholder="Typ het getal"><span id="mastery-unit">cm²</span></div>
+          </div>
+          <p class="mastery-hint">Gebruik een komma of punt voor decimalen. De eenheid staat al naast het invulvak.</p>
+          <button class="button button-lime" id="mastery-submit" type="button">Controleer antwoord ↗</button>
+          <div class="mastery-feedback" id="mastery-feedback" role="status" aria-live="polite" hidden></div>
+          <button class="button button-dark mastery-next" id="mastery-next" type="button" disabled>Volgende som →</button>
+        </div>
+      </div>
+      <div class="mastery-finish" id="mastery-finish" hidden>
+        <div class="finish-medal">★</div>
+        <p class="eyebrow eyebrow-dark">MEESTERPROEF AFGEROND</p>
+        <h3 id="mastery-finish-title">Goed gewerkt!</h3>
+        <p id="mastery-finish-copy">Je hebt alle open vragen gemaakt.</p>
+        <div class="finish-score"><strong id="mastery-finish-score">0/10</strong><span>zelfstandig goed uitgerekend</span></div>
+        <button class="button button-dark" id="mastery-restart" type="button">Oefen nog een keer ↻</button>
       </div>
     </section>
 

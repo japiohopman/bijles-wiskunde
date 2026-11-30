@@ -5,67 +5,67 @@
   const lessons = [
     {
       id: "3.1", short: "Rechthoek", title: "Oppervlakte rechthoek", icon: "▭",
-      lead: "Een rechthoek is opgebouwd uit rijen en kolommen. Vermenigvuldig de lengte met de breedte en je weet hoeveel vierkante vakjes erin passen.",
+      lead: "De oppervlakte van een rechthoek bereken je met lengte × breedte. De lengte en breedte moeten eerst dezelfde eenheid hebben.",
       formula: "A = l × b", formulaNote: "oppervlakte = lengte × breedte",
       exampleTitle: "Rekenvoorbeeld",
       example: "Een rechthoek is 2 dm lang en 15 cm breed. Reken eerst alles om naar centimeters.",
       steps: ["2 dm = 20 cm", "A = 20 × 15", "A = 300 cm²"],
-      tip: "Lang × breed. Zet lengtes eerst in dezelfde eenheid: 2 dm = 20 cm. Let op: 1 dm² = 100 cm² en 1 m² = 10.000 cm².",
+      tip: "Lang × breed. Zet de lengtes eerst in dezelfde eenheid. In het boek: 2 dm = 2 × 10 = 20 cm; daarna 20 × 15 = 300 cm². Let op: bij oppervlakte-eenheden reken je met dm² of cm², niet met gewone lengtes.",
       check: { question: "Een rechthoek is 8 cm lang en 4 cm breed. Wat is de oppervlakte?", options: ["12 cm²", "24 cm²", "32 cm²"], answer: 2, feedback: "Je vermenigvuldigt lengte en breedte: 8 × 4 = 32 cm²." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Rechthoek met lengte 8 centimeter en breedte 4 centimeter"><defs><pattern id="gridRect" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9eb78c" stroke-width="1"/></pattern></defs><rect x="76" y="35" width="176" height="88" rx="3" fill="#d9edb7" stroke="#315b45" stroke-width="2"/><rect x="76" y="35" width="176" height="88" fill="url(#gridRect)"/><path d="M76 145H252M76 140V150M252 140V150" stroke="#315b45" stroke-width="1.5"/><text x="164" y="166" fill="#315b45" font-size="12" text-anchor="middle" font-weight="700">8 cm · lengte</text><path d="M58 35V123M53 35H63M53 123H63" stroke="#315b45" stroke-width="1.5"/><text x="39" y="82" fill="#315b45" font-size="12" text-anchor="middle" transform="rotate(-90 39 82)" font-weight="700">4 cm</text><text x="164" y="92" text-anchor="middle" fill="#315b45" font-size="17" font-weight="800">A = 8 × 4</text></svg>`
     },
     {
       id: "3.2", short: "Driehoek", title: "Oppervlakte driehoek", icon: "△",
-      lead: "Twee dezelfde driehoeken passen samen in een rechthoek of parallellogram. Eén driehoek is dus precies de helft van basis × hoogte.",
+      lead: "De hoogte van een driehoek staat altijd loodrecht op de zijde die erbij hoort. Elke driehoek heeft drie zijden en bij elke zijde hoort een eigen hoogte.",
       formula: "A = (b × h) ÷ 2", formulaNote: "basis × loodrechte hoogte, gedeeld door 2",
       exampleTitle: "Rekenvoorbeeld",
-      example: "Een driehoek heeft een basis van 10 cm en een loodrechte hoogte van 6 cm.",
-      steps: ["A = (10 × 6) ÷ 2", "A = 60 ÷ 2", "A = 30 cm²"],
-      tip: "Eerst basis × hoogte, daarna delen door 2. De hoogte staat altijd recht op de basis (90°).",
+      example: "In het boek hoort hoogte AD bij zijde BC. BC bestaat uit 5,3 + 10,7 = 16 cm. De bijbehorende hoogte is 8,5 cm.",
+      steps: ["BC = 5,3 + 10,7 = 16 cm", "A = 0,5 × 16 × 8,5", "A = 68 cm²"],
+      tip: "Eerst zijde × bijbehorende hoogte, daarna × 0,5. De hoogte staat loodrecht (90°) op die zijde. Bij een stomphoekige driehoek kan de hoogte buiten de driehoek vallen: verleng dan de zijde.",
       check: { question: "Basis = 12 cm en hoogte = 5 cm. Wat is de oppervlakte?", options: ["60 cm²", "30 cm²", "17 cm²"], answer: 1, feedback: "(12 × 5) ÷ 2 = 30 cm². Vergeet het delen door 2 niet." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Driehoek met basis 10 centimeter en hoogte 6 centimeter"><path d="M62 155L291 155L217 34Z" fill="#ffe1d8" stroke="#c56b56" stroke-width="2.5"/><path d="M217 34V155" stroke="#315b45" stroke-width="2" stroke-dasharray="5 4"/><path d="M217 145H227V155" fill="none" stroke="#315b45" stroke-width="1.6"/><path d="M62 174H291M62 169V179M291 169V179" stroke="#315b45" stroke-width="1.4"/><text x="177" y="194" text-anchor="middle" fill="#315b45" font-size="12" font-weight="700">basis = 10 cm</text><text x="232" y="93" fill="#315b45" font-size="12" font-weight="700">6 cm</text><text x="169" y="123" text-anchor="middle" fill="#9d5544" font-size="15" font-weight="800">½</text></svg>`
     },
     {
       id: "3.3", short: "Parallellogram", title: "Oppervlakte parallellogram", icon: "▱",
-      lead: "Een parallellogram is eigenlijk een rechthoek die een stukje is verschoven. De oppervlakte blijft basis × loodrechte hoogte.",
+      lead: "De oppervlakte van een parallellogram is zijde × bijbehorende hoogte. De zijde en de hoogte staan loodrecht op elkaar; dat zie je aan het rechtehoektekentje.",
       formula: "A = b × h", formulaNote: "basis × loodrechte hoogte",
       exampleTitle: "Rekenvoorbeeld",
-      example: "Een parallellogram heeft een basis van 8 cm en een loodrechte hoogte van 5 cm.",
-      steps: ["A = 8 × 5", "A = 40 cm²"],
+      example: "In het boek is zijde AB = 14 + 18 = 32 mm en de bijbehorende hoogte 26 mm.",
+      steps: ["AB = 14 + 18 = 32 mm", "A = 32 × 26", "A = 832 mm²"],
       tip: "Let op: de schuine zijkant is niet de hoogte. De hoogte staat loodrecht (90°) op de basis.",
       check: { question: "Welke maat gebruik je als hoogte?", options: ["De schuine zijkant", "De loodrechte afstand tot de basis", "Altijd de langste zijde"], answer: 1, feedback: "Goed! De hoogte staat haaks op de basis. De schuine zijkant gebruik je niet." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Parallellogram met basis en loodrechte hoogte"><path d="M74 151L277 151L233 54L30 54Z" fill="#d9edb7" stroke="#315b45" stroke-width="2.5"/><path d="M233 54V151" stroke="#e07b61" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M222 140H233V151" fill="none" stroke="#e07b61" stroke-width="1.5"/><text x="175" y="174" text-anchor="middle" fill="#315b45" font-size="12" font-weight="700">basis (b)</text><text x="244" y="102" fill="#c3654e" font-size="12" font-weight="800">hoogte (h)</text><path d="M30 44L233 44" stroke="#9eb78c" stroke-width="1" stroke-dasharray="3 4"/><text x="151" y="27" text-anchor="middle" fill="#83927f" font-size="10">Niet de schuine zijde!</text></svg>`
     },
     {
       id: "3.4", short: "Vierhoeken", title: "Oppervlakte vierhoeken", icon: "◇",
-      lead: "Een lastige vierhoek kun je vaak veranderen in vormen die je al kent. Verdeel de figuur in rechthoeken en driehoeken, of teken er een rechthoek omheen.",
+      lead: "Vierhoeken kun je verdelen in driehoeken, vierkanten en rechthoeken. Lukt verdelen niet makkelijk, dan kun je de figuur in een rechthoek inlijsten en de ontbrekende stukken eraf halen.",
       formula: "A totaal = deel 1 + deel 2", formulaNote: "of: buitenste rechthoek − ontbrekende stukken",
       exampleTitle: "Rekenvoorbeeld",
-      example: "Een rechthoek van 10 × 8 cm heeft twee driehoekjes van elk 2 × 3 cm afgesneden.",
-      steps: ["Buitenste rechthoek: 10 × 8 = 80", "Twee driehoeken: 2 × ((2 × 3) ÷ 2) = 6", "A = 80 − 6 = 74 cm²"],
-      tip: "Verdeel en tel op, of lijst in en trek de ontbrekende driehoeken af. Kijk welke route het makkelijkst is.",
+      example: "In het boek wordt een trapezium verdeeld in twee driehoeken en een rechthoek.",
+      steps: ["Driehoek 1: 0,5 × 1 × 3 = 1,5 cm²", "Rechthoek: 3 × 2 = 6 cm²; driehoek 2: 0,5 × 2 × 3 = 3 cm²", "Totaal: 1,5 + 6 + 3 = 10,5 cm²"],
+      tip: "Inlijsten kan ook: buitenste rechthoek 4 × 3 = 12 cm². Trek de vier hoekdriehoeken af: 12 − 1 − 1 − 2 − 1,5 = 6,5 cm².",
       check: { question: "Je splitst een samengestelde figuur in twee rechthoeken. Wat doe je daarna?", options: ["De oppervlaktes optellen", "De lengtes optellen", "De oppervlaktes vermenigvuldigen"], answer: 0, feedback: "Precies: bereken beide rechthoeken en tel de oppervlaktes bij elkaar op." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Vierhoek in een rechthoek met twee afgesneden driehoeken"><rect x="64" y="27" width="232" height="150" fill="#e7efd9" stroke="#315b45" stroke-width="2" stroke-dasharray="6 4"/><path d="M64 27L296 27L274 177L83 177Z" fill="#d9edb7" stroke="#315b45" stroke-width="2.5"/><path d="M64 27L83 177L64 177Z" fill="#ffe1d8" stroke="#c56b56" stroke-width="1.5"/><path d="M296 27L296 177L274 177Z" fill="#ffe1d8" stroke="#c56b56" stroke-width="1.5"/><text x="180" y="105" text-anchor="middle" fill="#315b45" font-size="17" font-weight="800">A = 80 − 6</text><text x="76" y="104" fill="#a55342" font-size="9" transform="rotate(-8 76 104)">eraf</text><text x="284" y="104" fill="#a55342" font-size="9" transform="rotate(8 284 104)">eraf</text><text x="180" y="197" fill="#718077" text-anchor="middle" font-size="10">Lijst in en trek de hoekjes af</text></svg>`
     },
     {
       id: "3.5", short: "Cirkel", title: "Omtrek en oppervlakte cirkel", icon: "◯",
-      lead: "Bij een cirkel zijn er twee verschillende vragen: hoe lang is de rand (omtrek), en hoeveel ruimte zit er binnenin (oppervlakte)?",
+      lead: "Bij berekeningen met cirkels gebruik je π (pi). In het boek staat: π is ongeveer 3,14. Omtrek gaat over de rand; oppervlakte over het vlak binnen de cirkel.",
       formula: "O = π × d   ·   A = π × r²", formulaNote: "d = diameter · r = straal · π ≈ 3,14",
       exampleTitle: "Rekenvoorbeeld",
-      example: "Een cirkel heeft een straal van 4 cm. Bereken de omtrek en de oppervlakte.",
-      steps: ["O = 2 × π × 4 ≈ 25,1 cm", "A = π × 4² = π × 16", "A ≈ 50,3 cm²"],
+      example: "In het boek is de straal 1,5 cm. De diameter is dus 2 × 1,5 = 3 cm.",
+      steps: ["O = π × 3 = 9,424… cm", "A = π × 1,5 × 1,5", "A = 7,068… cm²"],
       tip: "Omtrek = de rand, dus gewone centimeters. Oppervlakte = binnenkant, dus vierkante centimeters. Straal is de helft van de diameter.",
       check: { question: "Een cirkel heeft straal 3 cm. Welke berekening hoort bij de oppervlakte?", options: ["π × 3", "2 × π × 3", "π × 3²"], answer: 2, feedback: "Juist: oppervlakte is π × straal × straal = 9π cm² (ongeveer 28,3 cm²)." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Cirkel met straal en diameter aangegeven"><circle cx="174" cy="99" r="67" fill="#ffe7bd" stroke="#c18d2e" stroke-width="2.5"/><path d="M107 99H241" stroke="#315b45" stroke-width="2" stroke-dasharray="5 4"/><path d="M174 99L221 51" stroke="#c56b56" stroke-width="3"/><circle cx="174" cy="99" r="3.5" fill="#315b45"/><text x="177" y="91" fill="#315b45" font-size="11" font-weight="800">r</text><text x="174" y="121" fill="#315b45" text-anchor="middle" font-size="10">diameter (d)</text><text x="245" y="48" fill="#c56b56" font-size="11" font-weight="800">straal</text><text x="174" y="190" fill="#856622" text-anchor="middle" font-size="11" font-weight="700">π ≈ 3,14</text></svg>`
     },
     {
       id: "3.6", short: "Ruimtefiguren", title: "Oppervlakte ruimtefiguren", icon: "▣",
-      lead: "Bij een ruimtefiguur tel je de oppervlaktes van alle buitenvlakken op. Een uitslag helpt: vouw de figuur als het ware open en leg alle vlakken plat.",
-      formula: "Balk: A = 2(lb + lh + bh)", formulaNote: "Kubus: A = 6 × rib² · Cilinder: A = 2πr² + 2πrh",
+      lead: "De oppervlakte van een ruimtefiguur is de oppervlakte van de buitenkant. Tel de oppervlaktes van alle zijvlakken bij elkaar op. In deze samenvatting wordt dat uitgewerkt met een balk.",
+      formula: "A totaal = voor + achter + links + rechts + boven + onder", formulaNote: "Bereken elk zijvlak en tel de zes oppervlaktes op.",
       exampleTitle: "Rekenvoorbeeld",
-      example: "Een balk is 4 cm lang, 3 cm breed en 2 cm hoog.",
-      steps: ["A = 2 × (4×3 + 4×2 + 3×2)", "A = 2 × (12 + 8 + 6)", "A = 52 cm²"],
-      tip: "Een balk heeft 3 paren gelijke rechthoeken. Een kubus heeft 6 gelijke vierkanten. Vergeet geen enkel buitenvlak.",
+      example: "De balk in het boek is 20 cm hoog, 10 cm breed en 5 cm diep.",
+      steps: ["Voorkant: 20 × 10 = 200 cm²; achterkant: 200 cm²", "Rechter- en linkerkant: elk 20 × 5 = 100 cm²", "Boven- en onderkant: elk 10 × 5 = 50 cm²; totaal = 700 cm²"],
+      tip: "Een balk heeft zes zijvlakken. In dit voorbeeld: 200 + 200 + 100 + 100 + 50 + 50 = 700 cm². Vergeet geen enkel vlak en schrijf cm² achter het antwoord.",
       check: { question: "Hoeveel vlakken heeft een kubus?", options: ["4", "6", "8"], answer: 1, feedback: "Een kubus heeft 6 gelijke vierkante vlakken. Tel ze op in de uitslag." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Uitslag van een balk met zes rechthoekige vlakken"><g fill="#d9edb7" stroke="#315b45" stroke-width="1.7"><rect x="51" y="77" width="58" height="70"/><rect x="109" y="77" width="91" height="70" fill="#c4e49a"/><rect x="200" y="77" width="58" height="70"/><rect x="258" y="77" width="91" height="70" fill="#c4e49a"/><rect x="109" y="7" width="91" height="70" fill="#ffe1d8" stroke="#c56b56"/><rect x="109" y="147" width="91" height="55" fill="#ffe1d8" stroke="#c56b56"/></g><g fill="#315b45" font-size="10" font-weight="800" text-anchor="middle"><text x="80" y="115">zij</text><text x="154" y="115">voor</text><text x="229" y="115">zij</text><text x="303" y="115">achter</text><text x="154" y="45">boven</text><text x="154" y="179">onder</text></g></svg>`
     }
@@ -78,9 +78,7 @@
     { category: "3.4 VIERHOEKEN", question: "Wat doe je bij een lastige vierhoek?", formula: "Verdelen en optellen óf inlijsten en aftrekken", tip: "Maak bekende vormen: rechthoeken en driehoeken." },
     { category: "3.5 CIRKELOMTREK", question: "Hoe bereken je de omtrek van een cirkel?", formula: "O = π × diameter", tip: "Of: O = 2 × π × straal." },
     { category: "3.5 CIRKELOPPERVLAKTE", question: "Hoe bereken je de oppervlakte van een cirkel?", formula: "A = π × straal²", tip: "Straal × straal × 3,14." },
-    { category: "3.6 BALK", question: "Hoe bereken je de totale oppervlakte van een balk?", formula: "A = 2(lb + lh + bh)", tip: "Drie paren gelijke rechthoeken." },
-    { category: "3.6 KUBUS", question: "Hoe bereken je de oppervlakte van een kubus?", formula: "A = 6 × rib²", tip: "Zes gelijke vierkante vlakken." },
-    { category: "3.6 CILINDER", question: "Waaruit bestaat de oppervlakte van een cilinder?", formula: "A = 2πr² + 2πrh", tip: "Twee cirkels + de mantel (uitgerolde rechthoek)." }
+    { category: "3.6 RUIMTEFIGUUR", question: "Hoe bereken je de oppervlakte van een ruimtefiguur?", formula: "Tel de oppervlaktes van alle zijvlakken op", tip: "Bij de balk uit het boek zijn dat zes rechthoeken." }
   ];
 
   const questions = [
@@ -92,8 +90,7 @@
     { topic: "3.4 VIERHOEKEN", question: "Je splitst een samengestelde vierhoek in twee bekende vormen. Wat doe je daarna?", answers: ["De oppervlaktes optellen", "Alle zijden optellen", "De oppervlaktes delen", "Alle lengtes vermenigvuldigen"], correct: 0, explanation: "Bereken de losse oppervlaktes en tel ze bij elkaar op. Bij inlijsten kun je ontbrekende stukken juist aftrekken." },
     { topic: "3.5 CIRKELOMTREK", question: "Een cirkel heeft een diameter van 10 cm. Welke berekening geeft de omtrek?", answers: ["π × 10²", "2 × π × 10", "π × 10", "10 ÷ π"], correct: 2, explanation: "O = π × diameter = π × 10 ≈ 31,4 cm. De uitkomst is een lengte." },
     { topic: "3.5 CIRKELOPPERVLAKTE", question: "Een cirkel heeft een straal van 3 cm. Wat is de oppervlakteformule?", answers: ["π × 3", "2 × π × 3", "π × 3²", "3 × 3 ÷ 2"], correct: 2, explanation: "A = π × r² = π × 3 × 3 = 9π ≈ 28,3 cm²." },
-    { topic: "3.6 BALK", question: "Een balk is 4 cm lang, 3 cm breed en 2 cm hoog. Wat is de totale oppervlakte?", answers: ["24 cm²", "26 cm²", "52 cm²", "48 cm²"], correct: 2, explanation: "A = 2 × (4×3 + 4×2 + 3×2) = 2 × 26 = 52 cm²." },
-    { topic: "3.6 KUBUS", question: "Een kubus heeft ribben van 3 cm. Wat is de totale oppervlakte?", answers: ["9 cm²", "18 cm²", "27 cm²", "54 cm²"], correct: 3, explanation: "Een kubus heeft 6 gelijke vierkanten. 6 × 3² = 6 × 9 = 54 cm²." }
+    { topic: "3.6 BALK", question: "De balk uit het boek heeft zes zijvlakken. Wat is de totale oppervlakte?", answers: ["600 cm²", "650 cm²", "700 cm²", "750 cm²"], correct: 2, explanation: "200 + 200 + 100 + 100 + 50 + 50 = 700 cm². Je telt alle zes zijvlakken bij elkaar op." }
   ];
 
   const defaultState = { completed: [], knownCards: [], bestScore: 0 };

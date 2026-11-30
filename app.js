@@ -10,7 +10,7 @@
       exampleTitle: "Rekenvoorbeeld",
       example: "Een rechthoek is 2 dm lang en 15 cm breed. Reken eerst alles om naar centimeters.",
       steps: ["2 dm = 20 cm", "A = 20 × 15", "A = 300 cm²"],
-      tip: "Lang × breed. Denk aan de vloer van een kamer: hoeveel vakjes passen erin?",
+      tip: "Lang × breed. Zet lengtes eerst in dezelfde eenheid: 2 dm = 20 cm. Let op: 1 dm² = 100 cm² en 1 m² = 10.000 cm².",
       check: { question: "Een rechthoek is 8 cm lang en 4 cm breed. Wat is de oppervlakte?", options: ["12 cm²", "24 cm²", "32 cm²"], answer: 2, feedback: "Je vermenigvuldigt lengte en breedte: 8 × 4 = 32 cm²." },
       visual: `<svg viewBox="0 0 360 210" role="img" aria-label="Rechthoek met lengte 8 centimeter en breedte 4 centimeter"><defs><pattern id="gridRect" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#9eb78c" stroke-width="1"/></pattern></defs><rect x="76" y="35" width="176" height="88" rx="3" fill="#d9edb7" stroke="#315b45" stroke-width="2"/><rect x="76" y="35" width="176" height="88" fill="url(#gridRect)"/><path d="M76 145H252M76 140V150M252 140V150" stroke="#315b45" stroke-width="1.5"/><text x="164" y="166" fill="#315b45" font-size="12" text-anchor="middle" font-weight="700">8 cm · lengte</text><path d="M58 35V123M53 35H63M53 123H63" stroke="#315b45" stroke-width="1.5"/><text x="39" y="82" fill="#315b45" font-size="12" text-anchor="middle" transform="rotate(-90 39 82)" font-weight="700">4 cm</text><text x="164" y="92" text-anchor="middle" fill="#315b45" font-size="17" font-weight="800">A = 8 × 4</text></svg>`
     },

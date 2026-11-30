@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153d35">
+  <meta name="description" content="Leer hoofdstuk 3 Oppervlakte met uitleg, formulekaarten en een quiz.">
+  <title>Oppervlakte Challenge — Bijles Wiskunde</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Oppervlakte Challenge startpagina">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span><strong>REKENRALLY</strong><small>BIJLES WISKUNDE</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Hoofdnavigatie">
+      <a href="#leren">Leren</a>
+      <a href="#formules">Formules</a>
+      <a href="#quiz">Challenge</a>
+    </nav>
+    <a class="header-cta" href="#leren">Start leren <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> HOOFDSTUK 03 · VMBO-KGT</p>
+        <h1>Oppervlakte?<br><span>Dat heb je zo onder de knie.</span></h1>
+        <p class="hero-intro">Zes levels. Een stapel slimme trucjes. En straks ken jij de formules uit je hoofd — omdat je snapt wat je doet.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#leren">Let's go <span aria-hidden="true">→</span></a>
+          <a class="text-link light-link" href="#formules">Eerst de formules bekijken</a>
+        </div>
+        <div class="hero-meta"><span class="meta-check">✓</span> Op je eigen tempo <span class="meta-separator">·</span> Geen account nodig</div>
+      </div>
+      <div class="hero-art" aria-label="Illustratie met geometrische vormen">
+        <div class="art-label label-one">L × B</div>
+        <div class="art-label label-two">½ × B × H</div>
+        <div class="art-shape shape-square"><span></span><span></span><span></span><span></span></div>
+        <div class="art-shape shape-triangle"></div>
+        <div class="art-shape shape-circle"></div>
+        <div class="art-caption"><strong>LEVEL UP</strong><small>MEETKUNDE MODE</small></div>
+        <div class="art-spark spark-one">✳</div>
+        <div class="art-spark spark-two">+</div>
+      </div>
+    </section>
+
+    <section class="wrap progress-strip" aria-label="Jouw voortgang">
+      <div class="progress-label">
+        <span class="progress-icon">↗</span>
+        <div><strong>Jouw voortgang</strong><small id="progress-copy">Je avontuur begint hier.</small></div>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Voortgang hoofdstuk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress"><span id="overall-progress-fill"></span></div>
+      <div class="progress-number"><strong id="progress-percent">0%</strong><small>voltooid</small></div>
+    </section>
+
+    <section class="wrap section-block" id="leren">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">01 / BEGRIJP HET</p>
+          <h2>Leer de zes levels</h2>
+          <p>Kies een onderwerp. Bekijk het voorbeeld. Probeer daarna de mini-check.</p>
+        </div>
+        <div class="section-side-note"><span class="note-star">✳</span> Tip: leg hardop uit<br>wat je aan het doen bent.</div>
+      </div>
+      <div class="lesson-layout">
+        <aside class="lesson-sidebar">
+          <div class="sidebar-title"><span>HOOFDSTUK 3</span><strong>Oppervlakte</strong></div>
+          <div class="lesson-nav" id="lesson-nav" aria-label="Kies een paragraaf"></div>
+          <div class="sidebar-foot"><span class="tiny-shield">★</span><span><strong>Jij kunt dit.</strong><small>Één stap tegelijk.</small></span></div>
+        </aside>
+        <article class="lesson-panel" id="lesson-panel" aria-live="polite">
+          <div class="loading-note">De les wordt geladen…</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="formula-section" id="formules">
+      <div class="wrap">
+        <div class="section-heading formula-heading">
+          <div>
+            <p class="eyebrow eyebrow-lime">02 / ONTHOUD ZE</p>
+            <h2>Formules in je hoofd</h2>
+            <p>Niet spieken! Draai een kaart om en kijk wat je nog weet.</p>
+          </div>
+          <div class="formula-counter"><strong id="known-count">0</strong><span>van <span id="total-cards">0</span><br>onthouden</span></div>
+        </div>
+        <div class="flashcard-area">
+          <div class="flashcard" id="flashcard">
+            <div class="flashcard-top"><span id="flashcard-category">FORMULEKAART 01</span><span class="card-flip-hint">DRAAI MIJ OM ↻</span></div>
+            <div class="flashcard-content">
+              <div class="flashcard-symbol" aria-hidden="true">?</div>
+              <p class="flashcard-question" id="flashcard-question">Hoe bereken je de oppervlakte van een rechthoek?</p>
+              <div class="flashcard-answer" id="flashcard-answer" hidden>
+                <span>DE FORMULE</span>
+                <strong id="flashcard-formula">A = lengte × breedte</strong>
+                <small id="flashcard-tip">Lang × breed = oppervlakte.</small>
+              </div>
+            </div>
+            <div class="flashcard-bottom"><span id="flashcard-index">01 / 09</span><span>HOOFDSTUK 3 · OPPERVLAKTE</span></div>
+          </div>
+          <div class="flashcard-controls">
+            <button class="button button-outline" id="reveal-card" type="button">Toon formule <span aria-hidden="true">↗</span></button>
+            <div class="rating-controls" id="rating-controls" hidden>
+              <button class="button button-soft" id="card-again" type="button">↻ Nog oefenen</button>
+              <button class="button button-lime" id="card-known" type="button">✓ Die wist ik!</button>
+            </div>
+            <button class="next-card" id="next-card" type="button" aria-label="Volgende formulekaart">Volgende kaart →</button>
+          </div>
+        </div>
+        <p class="formula-footnote">Je voortgang wordt alleen op dit apparaat in deze browser bewaard.</p>
+      </div>
+    </section>
+
+    <section class="wrap section-block quiz-section" id="quiz">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">03 / TEST JEZELF</p>
+          <h2>De oppervlakte challenge</h2>
+          <p>Mix de onderwerpen door elkaar. Kies het beste antwoord en verdien punten.</p>
+        </div>
+        <div class="quiz-sticker"><span>★</span><strong>READY?</strong><small>LET'S PLAY</small></div>
+      </div>
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-topline"><span id="quiz-round-label">VRAAG 1 VAN 10</span><span class="quiz-score">SCORE <strong id="quiz-score">0</strong></span></div>
+        <div class="quiz-progress"><span id="quiz-progress-fill"></span></div>
+        <div class="quiz-body">
+          <div class="quiz-tag" id="quiz-topic">3.1 RECHTHOEK</div>
+          <h3 id="quiz-question">Een rechthoek is 20 cm lang en 15 cm breed. Wat is de oppervlakte?</h3>
+          <div class="answer-grid" id="answer-grid"></div>
+          <div class="quiz-feedback" id="quiz-feedback" role="status" hidden></div>
+          <button class="button button-lime quiz-next" id="quiz-next" type="button" disabled>Volgende vraag <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="quiz-finish" id="quiz-finish" hidden>
+        <div class="finish-medal">★</div>
+        <p class="eyebrow eyebrow-dark">CHALLENGE VOLTOOID</p>
+        <h3 id="finish-title">Lekker bezig!</h3>
+        <p id="finish-copy">Je hebt de challenge afgerond.</p>
+        <div class="finish-score"><strong id="finish-score">0/10</strong><span>juiste antwoorden</span></div>
+        <button class="button button-dark" id="restart-quiz" type="button">Nog een rondje ↻</button>
+      </div>
+    </section>
+
+    <section class="wrap reminder-band">
+      <div class="reminder-icon">✎</div>
+      <div><strong>De gouden rekenregel</strong><p>Schrijf altijd je formule op, vul de getallen in, reken uit en zet de juiste eenheid achter je antwoord.</p></div>
+      <a href="#formules" class="text-link">Oefen de formules <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="brand footer-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span><strong>REKENRALLY</strong><small>BIJLES WISKUNDE</small></span></div>
+      <p>Gemaakt om samen te oefenen. Niet om alles in één keer te kunnen. 💚</p>
+      <button class="print-button" type="button" onclick="window.print()">Print formule-overzicht ↗</button>
+    </div>
+    <div class="wrap footer-sources">Aanvullend lesmateriaal bij Getal & Ruimte, leerboek deel 1, 2 vmbo-kgt, 13e editie. <a href="https://leren.jojoschool.nl/course/wiskunde/books/getal-ruimte/leerboek-deel-1-2-vmbo-kgt-13" target="_blank" rel="noopener noreferrer">Bekijk de boekindeling</a>. Controleer de exacte toetsstof met de samenvatting uit het schoolboek.</div>
+  </footer>
+</body>
+</html>

@@ -9,6 +9,8 @@ Open `index.html` in een browser. Er is geen buildstap, account of externe depen
 - Uitleg per paragraaf (3.1 t/m 3.6)
 - Formulekaarten om actief te leren
 - Gemengde quiz met directe feedback
+- Praktijklab met live berekeningen voor een cilinderblikje en een ruimtesonde in de vorm van een balk
+- Meesterproef met tien open rekenvragen en uitgewerkte feedback
 - Lokale voortgang in de browser
 
 De site is aanvullend lesmateriaal. Controleer de exacte toetsstof met de samenvatting uit het schoolboek.

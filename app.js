@@ -96,7 +96,7 @@
     { topic: "PRAKTIJK · RUIMTESONDE", question: "Een ruimtesonde is 2 m lang, 1,5 m breed en 1 m hoog. Hoeveel m² folie bedekt alle zes vlakken?", answers: ["6,5 m²", "10 m²", "13 m²", "15 m²"], correct: 2, explanation: "Voor/achter: 2 × 3 = 6 m². Links/rechts: 2 × 2 = 4 m². Boven/onder: 2 × 1,5 = 3 m². Totaal 13 m²." }
   ];
 
-  const defaultState = { completed: [], knownCards: [], bestScore: 0 };
+  const defaultState = { completed: [], knownCards: [], bestScore: 0, passedMiniChecks: [], quizPerfect: false, masteryPerfect: false };
   let state = loadState();
   let selectedLesson = 0;
   let activeCard = 0;
@@ -112,7 +112,10 @@
       return {
         completed: Array.isArray(parsed.completed) ? parsed.completed : [],
         knownCards: Array.isArray(parsed.knownCards) ? parsed.knownCards : [],
-        bestScore: Number.isFinite(parsed.bestScore) ? parsed.bestScore : 0
+        bestScore: Number.isFinite(parsed.bestScore) ? parsed.bestScore : 0,
+        passedMiniChecks: Array.isArray(parsed.passedMiniChecks) ? parsed.passedMiniChecks : [],
+        quizPerfect: parsed.quizPerfect === true,
+        masteryPerfect: parsed.masteryPerfect === true
       };
     } catch (error) {
       return { ...defaultState };
@@ -122,6 +125,7 @@
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (error) { /* private browsing can disable storage */ }
     updateProgress();
+    updateCheatsheetUnlock();
   }
 
   function updateProgress() {
@@ -134,6 +138,27 @@
     document.getElementById("progress-copy").textContent = state.completed.length === 0 ? "Je avontuur begint hier." : state.completed.length + " van de 6 levels afgerond.";
     document.getElementById("known-count").textContent = state.knownCards.length;
     document.getElementById("total-cards").textContent = flashcards.length;
+  }
+
+  function updateCheatsheetUnlock() {
+    const miniPassed = new Set(state.passedMiniChecks || []).size;
+    const quizPassed = state.quizPerfect === true;
+    const masteryPassed = state.masteryPerfect === true;
+    const unlocked = lessons.every(lesson => (state.passedMiniChecks || []).includes(lesson.id)) && quizPassed && masteryPassed;
+    document.getElementById("mini-unlock-count").textContent = miniPassed + "/" + lessons.length;
+    document.getElementById("quiz-unlock-count").textContent = quizPassed ? "12/12 ✓" : "Nog niet";
+    document.getElementById("mastery-unlock-count").textContent = masteryPassed ? "10/10 ✓" : "Nog niet";
+    document.getElementById("mini-unlock-step").classList.toggle("is-complete", miniPassed === lessons.length);
+    document.getElementById("quiz-unlock-step").classList.toggle("is-complete", quizPassed);
+    document.getElementById("mastery-unlock-step").classList.toggle("is-complete", masteryPassed);
+    document.getElementById("cheatsheet-lock-icon").textContent = unlocked ? "✓" : "🔒";
+    document.getElementById("cheatsheet-lock-title").textContent = unlocked ? "Je hebt het verdiend!" : "De samenvatting is nog op slot";
+    document.getElementById("cheatsheet-lock-copy").textContent = unlocked
+      ? "Alle onderdelen zijn foutloos afgerond. Open het briefje en schrijf het zelf over."
+      : "Rond alle zes leschecks, de 12 challengevragen en de 10 open sommen foutloos af.";
+    const button = document.getElementById("open-cheatsheet");
+    button.disabled = !unlocked;
+    button.textContent = unlocked ? "Open mijn handgeschreven spiekbriefje ↗" : "Eerst alle vragen goed beantwoorden";
   }
 
   function renderLessonNav() {
@@ -164,7 +189,7 @@
       '<div class="example-box"><span>' + lesson.exampleTitle.toUpperCase() + '</span><p>' + lesson.example + '</p><div class="example-steps">' + lesson.steps.map(step => '<div>' + step + '</div>').join("") + '</div></div>' +
       '<div class="tip-box"><span>ONTHOUD DIT</span>' + lesson.tip + '</div></div></div>' +
       '<div class="lesson-bottom"><small>Heb je de uitleg begrepen? Test jezelf met één vraag.</small><button class="mini-check-button" id="open-mini-check">Mini-check <span aria-hidden="true">→</span></button></div>' +
-      '<div class="mini-check" id="mini-check" hidden><h4>' + lesson.check.question + '</h4><div class="mini-options">' + lesson.check.options.map((option, index) => '<button type="button" data-option="' + index + '">' + option + '</button>').join("") + '</div><p class="mini-feedback" id="mini-feedback" aria-live="polite"></p></div>';
+      '<div class="mini-check" id="mini-check" hidden><h4>' + lesson.check.question + '</h4><div class="mini-options">' + lesson.check.options.map((option, index) => '<button type="button" data-option="' + index + '">' + option + '</button>').join("") + '</div><p class="mini-feedback" id="mini-feedback" aria-live="polite"></p><button class="mini-retry" id="mini-retry" type="button" hidden>Probeer opnieuw ↻</button></div>';
 
     document.getElementById("mark-lesson").addEventListener("click", () => {
       if (state.completed.includes(lesson.id)) state.completed = state.completed.filter(id => id !== lesson.id);
@@ -176,6 +201,14 @@
       check.hidden = !check.hidden;
       if (!check.hidden) check.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+    document.getElementById("mini-retry").addEventListener("click", () => {
+      document.querySelectorAll(".mini-options button").forEach(option => {
+        option.disabled = false;
+        option.classList.remove("correct", "incorrect");
+      });
+      document.getElementById("mini-feedback").textContent = "";
+      document.getElementById("mini-retry").hidden = true;
+    });
     document.querySelectorAll(".mini-options button").forEach(button => button.addEventListener("click", () => {
       const choice = Number(button.dataset.option);
       const feedback = document.getElementById("mini-feedback");
@@ -185,10 +218,16 @@
         else if (index === choice) option.classList.add("incorrect");
       });
       feedback.textContent = (choice === lesson.check.answer ? "Goed gedaan! " : "Bijna! ") + lesson.check.feedback;
-      if (choice === lesson.check.answer && !state.completed.includes(lesson.id)) {
-        state.completed.push(lesson.id); saveState(); renderLessonNav();
+      if (choice === lesson.check.answer) {
+        if (!state.passedMiniChecks.includes(lesson.id)) state.passedMiniChecks.push(lesson.id);
+        if (!state.completed.includes(lesson.id)) state.completed.push(lesson.id);
+        saveState();
+        renderLessonNav();
         document.getElementById("mark-lesson").classList.add("done");
         document.getElementById("mark-lesson").textContent = "✓ Geleerd";
+        document.getElementById("mini-retry").hidden = true;
+      } else {
+        document.getElementById("mini-retry").hidden = false;
       }
     }));
   }
@@ -269,6 +308,10 @@
     document.getElementById("finish-title").textContent = pct === 1 ? "Perfecte score!" : pct >= .7 ? "Lekker bezig!" : pct >= .5 ? "Je bent op weg!" : "Nog even oefenen!";
     document.getElementById("finish-copy").textContent = pct >= .7 ? "Je hebt de meeste formules en aanpakken goed toegepast. Geef jezelf een high five." : "Kijk de onderwerpen die lastig waren nog eens door en probeer het daarna opnieuw.";
     state.bestScore = Math.max(state.bestScore, quizScore);
+    if (quizScore === quizQuestions.length) state.quizPerfect = true;
+    document.getElementById("finish-copy").textContent = quizScore === quizQuestions.length
+      ? "12 van de 12 goed! Dit onderdeel is binnen. Ga nu voor een foutloze meesterproef."
+      : "Je hebt " + quizScore + " van de quizvragen goed. Probeer opnieuw: voor het spiekbriefje moet je alle 12 vragen in één ronde goed beantwoorden.";
     saveState();
   }
 
@@ -349,7 +392,9 @@
       ratio === 1 ? "Alles raak. Knap gedaan!" : ratio >= .9 ? "Bijna helemaal toetsklaar!" : ratio >= .7 ? "Een stevige basis!" : "We weten wat we moeten oefenen.";
     document.getElementById("mastery-finish-copy").textContent =
       ratio === 1 ? "Je hebt alle tien sommen zelfstandig goed uitgerekend." :
-      "Bekijk vooral de uitwerkingen van de fouten en maak daarna de meesterproef opnieuw. Een hoog cijfer vraagt om zelfstandig kunnen rekenen, niet alleen herkennen.";
+      "Je had " + masteryScore + " van de " + masteryQuestions.length + " goed. Bekijk de uitwerkingen en probeer de hele meesterproef opnieuw. Voor het spiekbriefje moet alles in één ronde goed zijn.";
+    if (masteryScore === masteryQuestions.length) state.masteryPerfect = true;
+    saveState();
   }
 
   document.getElementById("mastery-submit").addEventListener("click", submitMasteryAnswer);
@@ -366,6 +411,16 @@
     masteryIndex = 0;
     masteryScore = 0;
     renderMasteryQuestion();
+  });
+
+  document.getElementById("open-cheatsheet").addEventListener("click", () => {
+    if (!state.quizPerfect || !state.masteryPerfect || !lessons.every(lesson => state.passedMiniChecks.includes(lesson.id))) return;
+    document.getElementById("cheatsheet-content").hidden = false;
+    document.getElementById("cheatsheet-content").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("hide-cheatsheet").addEventListener("click", () => {
+    document.getElementById("cheatsheet-content").hidden = true;
+    document.getElementById("spiekbrief").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   // Applications use pi = 3.14, matching the textbook approximation.
@@ -421,5 +476,6 @@
   renderLesson();
   showCard();
   updateProgress();
+  updateCheatsheetUnlock();
   renderQuestion();
 })();

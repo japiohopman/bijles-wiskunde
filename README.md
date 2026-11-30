@@ -11,6 +11,7 @@ Open `index.html` in een browser. Er is geen buildstap, account of externe depen
 - Gemengde quiz met directe feedback
 - Praktijklab met live berekeningen voor een cilinderblikje en een ruimtesonde in de vorm van een balk
 - Meesterproef met tien open rekenvragen en uitgewerkte feedback
+- Handgeschreven spiekbrief die pas opengaat na alle zes leschecks, 12/12 quizvragen en 10/10 open sommen
 - Lokale voortgang in de browser
 
 De site is aanvullend lesmateriaal. Controleer de exacte toetsstof met de samenvatting uit het schoolboek.

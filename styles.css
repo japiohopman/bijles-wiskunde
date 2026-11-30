@@ -278,6 +278,64 @@ button:focus-visible, a:focus-visible { outline: 3px solid #e6a23e; outline-offs
 .mastery-finish { max-width: 800px; margin: 0 auto; padding: 35px; border: 1px solid var(--line); border-radius: 18px; background: white; text-align: center; box-shadow: var(--shadow); }
 .mastery-finish h3 { margin: 0; color: var(--green); font-size: 30px; letter-spacing: -.04em; }
 .mastery-finish > p:not(.eyebrow) { color: #728078; font-size: 13px; }
+
+/* Locked handwritten study sheet */
+.cheatsheet-unlock-section { padding-top: 66px; padding-bottom: 65px; }
+.cheatsheet-stamp { display:grid;place-items:center;flex:0 0 76px;width:76px;height:76px;border:2px solid #e8c964;border-radius:50%;background:#fff4d8;color:#82611b;font-size:30px;transform:rotate(7deg); }
+.cheatsheet-stamp small { display:block;font-size:7px;font-weight:900;letter-spacing:.1em; }
+.unlock-card { display:flex;align-items:flex-start;gap:18px;max-width:800px;margin:0 auto;padding:22px;border:1px solid #dfe6d9;border-radius:17px;background:white;box-shadow:var(--shadow); }
+.unlock-lock { display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:14px;background:#f0f2ed;color:var(--green);font-size:23px; }
+.unlock-main { min-width:0;flex:1; }
+.unlock-main>strong { color:var(--green);font-size:17px;letter-spacing:-.02em; }
+.unlock-main>p { margin:5px 0 15px;color:#718077;font-size:12px; }
+.unlock-steps { display:grid;gap:7px;margin-bottom:17px; }
+.unlock-step { display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e8ece5;border-radius:10px;background:#fafbf8; }
+.unlock-step-mark { display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:#edf0e9;color:#79867d;font-size:10px;font-weight:900; }
+.unlock-step>span:nth-child(2) { display:grid;flex:1;min-width:0; }
+.unlock-step strong { color:#42584a;font-size:11px; }
+.unlock-step small { margin-top:2px;color:#87938a;font-size:10px; }
+.unlock-step b { color:#89968c;font-size:11px;white-space:nowrap; }
+.unlock-step.is-complete { border-color:#d7e5c4;background:#f3f8e9; }
+.unlock-step.is-complete .unlock-step-mark { background:#d9eabf;color:#426239; }
+.unlock-step.is-complete b { color:#426239; }
+.unlock-button { min-width:245px; }
+.unlock-button:disabled { cursor:not-allowed;opacity:.43;transform:none;filter:none; }
+.cheatsheet-content { max-width:900px;margin:20px auto 0; }
+.cheatsheet-paper { padding:30px;border:1px solid #e1e5d9;border-radius:5px;background:#fffef9;box-shadow:0 12px 30px rgba(19,51,43,.08); }
+.cheatsheet-paper-head { display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding-bottom:15px;border-bottom:2px solid var(--green); }
+.cheatsheet-paper-head .eyebrow { margin-bottom:7px; }
+.cheatsheet-paper-head h3 { margin:0;color:var(--green);font-size:clamp(20px,3vw,27px);letter-spacing:-.04em; }
+.paper-pencil { color:#b28a38;font-size:28px; }
+.copy-instruction { margin:13px 0 18px;padding:10px 12px;border-left:3px solid var(--lime-dark);background:#f5f8ee;color:#65756a;font-size:11px; }
+.cheatsheet-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px; }
+.cheat-topic { position:relative;min-width:0;padding:14px 14px 13px 45px;border:1px solid #e7eadf;border-radius:10px;background:white; }
+.cheat-number { position:absolute;top:13px;left:12px;display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#eef4df;color:#5a7140;font-size:9px;font-weight:900; }
+.cheat-topic h4 { margin:0 0 7px;color:var(--green);font-size:13px; }
+.cheat-topic>strong { display:block;margin:4px 0;color:#355b3d;font-size:11px;line-height:1.5; }
+.cheat-topic p { margin:6px 0;color:#637269;font-size:10px;line-height:1.55; }
+.cheat-topic small { display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #e2e8dd;color:#859087;font-size:9px;line-height:1.5; }
+.cheat-extra { margin-top:12px;padding:13px 15px;border-radius:10px;background:#f1f4f8;color:#5d7080; }
+.cheat-extra strong { color:#37546b;font-size:11px; }
+.cheat-extra p { margin:5px 0 0;font-size:10px;line-height:1.6; }
+.cheat-checklist { margin-top:12px;padding:13px 15px;border-radius:10px;background:#f4f6ed;color:#4d6450; }
+.cheat-checklist strong { font-size:11px; }
+.cheat-checklist ul { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:9px 0 0;padding-left:17px; }
+.cheat-checklist li { color:#69786d;font-size:10px;line-height:1.5; }
+.cheatsheet-paper-footer { display:flex;justify-content:space-between;gap:15px;margin-top:18px;padding-top:10px;border-top:1px solid #e6e9e0;color:#9aa39a;font-size:8px;font-weight:850;letter-spacing:.1em;text-transform:uppercase; }
+.cheatsheet-actions { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px; }
+.cheatsheet-actions>span { color:#7d8b82;font-size:10px; }
+@media (max-width:760px) {
+  .cheatsheet-unlock-section{padding-top:52px;padding-bottom:48px}.cheatsheet-stamp{display:none}
+  .unlock-card{gap:12px;padding:15px}.unlock-lock{flex-basis:38px;width:38px;height:38px;font-size:18px}
+  .unlock-main>strong{font-size:15px}.unlock-step{align-items:flex-start;padding:9px}.unlock-step small{line-height:1.4}.unlock-step b{padding-top:4px}
+  .unlock-button{width:100%;min-width:0}.cheatsheet-paper{padding:17px}.cheatsheet-grid{grid-template-columns:1fr}
+  .cheat-checklist ul{grid-template-columns:1fr}.cheatsheet-actions{align-items:flex-start;flex-direction:column}
+}
+@media print {
+  .cheatsheet-unlock-section{padding:0!important}.unlock-card,.cheatsheet-actions{display:none!important}
+  .cheatsheet-content[hidden]{display:none!important}.cheatsheet-paper{border:0;padding:0;box-shadow:none}
+}
+
 @media (max-width: 760px) {
   .mastery-section { padding-top: 55px; padding-bottom: 48px; }
   .mastery-stamp { flex-basis: 60px; width: 60px; height: 60px; }

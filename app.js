@@ -288,6 +288,86 @@
     quizQuestions = shuffleQuestions(); quizIndex = 0; quizScore = 0; renderQuestion();
   });
 
+  const masteryQuestions = [{"topic":"3.1 · RECHTHOEK","question":"Een rechthoek is 2 dm lang en 15 cm breed. Bereken de oppervlakte.","context":"Zet eerst beide lengtes om naar centimeters.","unit":"cm²","answer":300,"tolerance":0.01,"solution":"2 dm = 20 cm. Oppervlakte = 20 × 15 = 300 cm²."},{"topic":"3.2 · DRIEHOEK","question":"Bij driehoek ABC is BC = 5,3 + 10,7 cm. De bijbehorende hoogte AD is 8,5 cm. Bereken de oppervlakte.","context":"Bereken eerst de hele zijde BC. Gebruik daarna 0,5 × zijde × bijbehorende hoogte.","unit":"cm²","answer":68,"tolerance":0.01,"solution":"BC = 5,3 + 10,7 = 16 cm. Oppervlakte = 0,5 × 16 × 8,5 = 68 cm²."},{"topic":"3.3 · PARALLELLOGRAM","question":"Zijde AB van een parallellogram bestaat uit 14 mm en 18 mm. De bijbehorende hoogte is 26 mm. Bereken de oppervlakte.","context":"Tel de twee stukken van zijde AB eerst bij elkaar op.","unit":"mm²","answer":832,"tolerance":0.01,"solution":"AB = 14 + 18 = 32 mm. Oppervlakte = 32 × 26 = 832 mm²."},{"topic":"3.4 · VIERHOEKEN","question":"Een trapezium is verdeeld in twee driehoeken en een rechthoek. De oppervlaktes zijn 1,5 cm², 6 cm² en 3 cm². Wat is de totale oppervlakte?","context":"Tel de drie deeloppervlaktes op.","unit":"cm²","answer":10.5,"tolerance":0.01,"solution":"1,5 + 6 + 3 = 10,5 cm²."},{"topic":"3.4 · INLIJSTEN","question":"Een rechthoek van 4 bij 3 cm wordt gebruikt om een vierhoek in te lijsten. De vier hoekdriehoeken hebben samen 5,5 cm². Wat is de oppervlakte van de vierhoek?","context":"Bereken de rechthoek en trek daarna de ontbrekende hoekstukken af.","unit":"cm²","answer":6.5,"tolerance":0.01,"solution":"Buitenste rechthoek = 4 × 3 = 12 cm². Vierhoek = 12 − 5,5 = 6,5 cm²."},{"topic":"3.5 · CIRKELOMTREK","question":"Een cirkel heeft een diameter van 3 cm. Bereken de omtrek met π = 3,14.","context":"Omtrek = π × diameter. Dit antwoord is een lengte.","unit":"cm","answer":9.42,"tolerance":0.02,"solution":"Omtrek = 3,14 × 3 = 9,42 cm. In het boek staat dit als 9,424… cm."},{"topic":"3.5 · CIRKELOPPERVLAKTE","question":"Een cirkel heeft een straal van 1,5 cm. Bereken de oppervlakte met π = 3,14 en rond af op twee decimalen.","context":"Oppervlakte = π × straal × straal. Gebruik de straal, niet de diameter.","unit":"cm²","answer":7.07,"tolerance":0.01,"solution":"3,14 × 1,5 × 1,5 = 7,065 cm². Afgerond op twee decimalen is dat 7,07 cm². Het boek toont 7,068… cm² met meer decimalen voor π."},{"topic":"3.6 · RUIMTEFIGUUR","question":"Een balk heeft afmetingen 20 cm, 10 cm en 5 cm. Bereken de totale oppervlakte van alle zes zijvlakken.","context":"Bereken de drie verschillende rechthoeken. Elk komt twee keer voor.","unit":"cm²","answer":700,"tolerance":0.01,"solution":"2 × (20 × 10) + 2 × (20 × 5) + 2 × (10 × 5) = 400 + 200 + 100 = 700 cm²."},{"topic":"PRAKTIJK · BLIKJE","question":"Een gesloten blikje heeft diameter 6 cm en hoogte 12 cm. Hoeveel cm² buitenmateriaal is nodig? Gebruik π = 3,14.","context":"Bereken de mantel als rechthoek en tel de twee cirkelvlakken erbij op.","unit":"cm²","answer":282.6,"tolerance":0.02,"solution":"Straal = 3 cm. Mantel = (3,14 × 6) × 12 = 226,08 cm². Deksel + bodem = 2 × 3,14 × 3 × 3 = 56,52 cm². Totaal = 282,60 cm²."},{"topic":"PRAKTIJK · RUIMTESONDE","question":"Een ruimtesonde is 2 m lang, 1,5 m breed en 1 m hoog. Hoeveel m² folie is nodig om alle zes vlakken te bedekken?","context":"Vergeet niet dat elk van de drie verschillende rechthoeken twee keer voorkomt.","unit":"m²","answer":13,"tolerance":0.01,"solution":"Voor/achter: 2 × 2 × 1,5 = 6 m². Links/rechts: 2 × 2 × 1 = 4 m². Boven/onder: 2 × 1,5 × 1 = 3 m². Samen 13 m²."}];
+  let masteryIndex = 0;
+  let masteryScore = 0;
+  let masteryAnswered = false;
+
+  function renderMasteryQuestion() {
+    const question = masteryQuestions[masteryIndex];
+    masteryAnswered = false;
+    document.getElementById("mastery-card").hidden = false;
+    document.getElementById("mastery-finish").hidden = true;
+    document.getElementById("mastery-counter").textContent = "SOM " + (masteryIndex + 1) + " VAN " + masteryQuestions.length;
+    document.getElementById("mastery-score").textContent = masteryScore;
+    document.getElementById("mastery-progress-fill").style.width = (masteryIndex / masteryQuestions.length * 100) + "%";
+    document.getElementById("mastery-topic").textContent = question.topic;
+    document.getElementById("mastery-question").textContent = question.question;
+    document.getElementById("mastery-context").textContent = question.context;
+    document.getElementById("mastery-unit").textContent = question.unit;
+    document.getElementById("mastery-answer").value = "";
+    document.getElementById("mastery-answer").disabled = false;
+    document.getElementById("mastery-feedback").hidden = true;
+    document.getElementById("mastery-feedback").classList.remove("is-wrong");
+    document.getElementById("mastery-submit").disabled = false;
+    document.getElementById("mastery-next").disabled = true;
+    document.getElementById("mastery-next").textContent = masteryIndex === masteryQuestions.length - 1 ? "Bekijk mijn resultaat →" : "Volgende som →";
+  }
+
+  function submitMasteryAnswer() {
+    if (masteryAnswered) return;
+    const field = document.getElementById("mastery-answer");
+    const raw = field.value.trim().replace(",", ".");
+    const value = Number(raw);
+    const feedback = document.getElementById("mastery-feedback");
+    if (raw === "" || !Number.isFinite(value)) {
+      feedback.hidden = false;
+      feedback.classList.add("is-wrong");
+      feedback.innerHTML = "<strong>Vul een geldig getal in.</strong> Gebruik bijvoorbeeld 6,5 of 7,07.";
+      return;
+    }
+    masteryAnswered = true;
+    const q = masteryQuestions[masteryIndex];
+    const correct = Math.abs(value - q.answer) <= q.tolerance;
+    if (correct) masteryScore += 1;
+    document.getElementById("mastery-score").textContent = masteryScore;
+    field.disabled = true;
+    document.getElementById("mastery-submit").disabled = true;
+    feedback.hidden = false;
+    feedback.classList.toggle("is-wrong", !correct);
+    feedback.innerHTML = (correct ? "<strong>Helemaal goed!</strong> " : "<strong>Nog niet goed. Bekijk de aanpak:</strong> ") + q.solution;
+    document.getElementById("mastery-next").disabled = false;
+  }
+
+  function finishMastery() {
+    document.getElementById("mastery-card").hidden = true;
+    document.getElementById("mastery-finish").hidden = false;
+    document.getElementById("mastery-progress-fill").style.width = "100%";
+    document.getElementById("mastery-finish-score").textContent = masteryScore + "/" + masteryQuestions.length;
+    const ratio = masteryScore / masteryQuestions.length;
+    document.getElementById("mastery-finish-title").textContent =
+      ratio === 1 ? "Alles raak. Knap gedaan!" : ratio >= .9 ? "Bijna helemaal toetsklaar!" : ratio >= .7 ? "Een stevige basis!" : "We weten wat we moeten oefenen.";
+    document.getElementById("mastery-finish-copy").textContent =
+      ratio === 1 ? "Je hebt alle tien sommen zelfstandig goed uitgerekend." :
+      "Bekijk vooral de uitwerkingen van de fouten en maak daarna de meesterproef opnieuw. Een hoog cijfer vraagt om zelfstandig kunnen rekenen, niet alleen herkennen.";
+  }
+
+  document.getElementById("mastery-submit").addEventListener("click", submitMasteryAnswer);
+  document.getElementById("mastery-answer").addEventListener("keydown", event => {
+    if (event.key === "Enter") submitMasteryAnswer();
+  });
+  document.getElementById("mastery-next").addEventListener("click", () => {
+    if (masteryIndex < masteryQuestions.length - 1) {
+      masteryIndex += 1;
+      renderMasteryQuestion();
+    } else finishMastery();
+  });
+  document.getElementById("mastery-restart").addEventListener("click", () => {
+    masteryIndex = 0;
+    masteryScore = 0;
+    renderMasteryQuestion();
+  });
+
   // Applications use pi = 3.14, matching the textbook approximation.
   const BOOK_PI = 3.14;
   const formatNumber = value => value.toLocaleString("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -336,6 +416,7 @@
   updateCanCalculator();
   updateProbeCalculator();
 
+  renderMasteryQuestion();
   renderLessonNav();
   renderLesson();
   showCard();
